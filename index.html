@@ -88,6 +88,7 @@
     <p class="sub">Omega Point Threat ID is a community IP-reputation list built from many independent eyes — OSINT, dark-web signals, and member sensors — fused with cross-source corroboration. Join free for the feed, or run a sensor for a dollar and make the whole network, and your own protection, sharper.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="#join">Join free</a>
+      <a class="btn btn-ghost" href="#report">Report a threat</a>
       <a class="btn btn-ghost" href="#how">How it works</a>
     </div>
   </div>
@@ -96,13 +97,25 @@
 <section id="how"><div class="wrap">
   <div class="sec-head">
     <h2>More sensors → better list → better protection</h2>
-    <p>Every sensor reports what it sees. Threat ID fuses those observations with OSINT and dark-web signals; a bad actor confirmed by more than one independent source scores higher. That sharper list flows back into Omega Guard and Omega Lens — so each new sensor protects every member.</p>
+    <p>Every sensor reports what it sees. Threat ID fuses those observations with OSINT and dark-web signals; a bad actor confirmed by more than one independent source scores higher. That sharper list flows straight into the products that check IPs — Omega Guard, FraudTrax, Hatchet Trace, and SVT, plus the ODIN engine — so each new sensor protects every member.</p>
   </div>
   <div class="grid g-3">
     <div class="card accent"><div class="tag">1 · Observe</div><h3>Sensors &amp; sources</h3><p>Member sensors, our honeypots, OSINT sweeps, and Tor collection surface hostile IPs in the wild.</p></div>
     <div class="card accent"><div class="tag">2 · Corroborate</div><h3>Fuse &amp; score</h3><p>Observations are de-duplicated and cross-checked. A distinct corroborating source raises confidence; known-good hosts are never falsely escalated.</p></div>
-    <div class="card accent"><div class="tag">3 · Protect</div><h3>Feed &amp; verdicts</h3><p>The scored registry powers the member feed and enriches every Omega Guard / Omega Lens verdict.</p></div>
+    <div class="card accent"><div class="tag">3 · Protect</div><h3>Feed &amp; verdicts</h3><p>The scored registry powers the member feed and enriches every Omega Guard, FraudTrax, and Hatchet Trace verdict — catching threats a single source would miss.</p></div>
   </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><h2>From noise to a verified, reportable threat</h2>
+    <p>The registry turns scattered signals into intelligence you can act on — and hand to the right authorities.</p></div>
+  <div class="grid g-3" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card accent"><div class="tag">Identify</div><h3>Surface</h3><p>Hostile IPs and infrastructure from many independent eyes — sensors, OSINT, and dark-web collection.</p></div>
+    <div class="card accent"><div class="tag">Verify</div><h3>Corroborate</h3><p>Cross-source confirmation: acted on when more than one independent source agrees, not a single unproven hit.</p></div>
+    <div class="card accent"><div class="tag">Detect early</div><h3>Warn</h3><p>The flywheel flags emerging threats before any one feed would, and feeds Omega Guard, FraudTrax, Hatchet Trace &amp; SVT verdicts in real time.</p></div>
+    <div class="card accent"><div class="tag">Escalate</div><h3>Report</h3><p>Attributable, timestamped intelligence — ready to support an abuse, IC3, CISA, or law-enforcement report so verified threats reach the right desk faster.</p></div>
+  </div>
+  <p style="text-align:center;color:var(--slate);font-size:13px;margin-top:16px">IP reputation is corroborating evidence, not proof; findings support human review and lawful escalation.</p>
 </div></section>
 
 <section><div class="wrap">
@@ -110,7 +123,7 @@
     <p>Community membership is free and gets you the feed. Sensors are a $1 one-time provision each — and they earn their keep by making your own verdicts and the shared list better.</p></div>
   <div class="grid g-2">
     <div class="card"><div class="tag">Community</div><h3>Free</h3><p>Sign up and pull the community feed — an aged, corroborated subset of the registry — as a blocklist for your own tooling. Request sensors any time.</p><div class="stat"><div><b>$0</b><span>Membership</span></div><div><b>Feed</b><span>Access</span></div></div></div>
-    <div class="card accent"><div class="tag">Sensor add-on</div><h3>$1 / sensor</h3><p>Provision a lightweight sensor tied to your account. It reports telemetry back into Threat ID, boosting your own Guard / Lens enrichment and the shared registry. Revocable any time.</p><div class="stat"><div><b>$1</b><span>One-time</span></div><div><b>Live</b><span>Telemetry</span></div></div></div>
+    <div class="card accent"><div class="tag">Sensor add-on</div><h3>$1 / sensor</h3><p>Provision a lightweight sensor tied to your account. It reports telemetry back into Threat ID, boosting your own Omega Guard / FraudTrax enrichment and the shared registry. Revocable any time.</p><div class="stat"><div><b>$1</b><span>One-time</span></div><div><b>Live</b><span>Telemetry</span></div></div></div>
   </div>
 </div></section>
 
@@ -119,6 +132,34 @@
     <div class="tag">Built safe by design</div>
     <h2 style="margin-top:8px">Thin sensor, fat server</h2>
     <p style="color:var(--t2)">A sensor runs on your machine, so we assume it can be opened up and inspected — and we designed it to hold nothing worth stealing. All correlation, scoring, and list logic stays server-side on sovereign infrastructure. Each sensor carries only a unique, rotating, revocable credential and can do exactly one thing: submit observations to a hardened, rate-limited, anomaly-checked endpoint. It cannot read the feed, reach other sensors, or breach anything — even fully cracked open.</p>
+  </div>
+</div></section>
+
+<section id="report"><div class="wrap">
+  <div class="card accent" style="max-width:640px;margin:0 auto">
+    <div class="tag">Public tip line</div>
+    <h2 style="margin-top:8px">Report a threat or fraud</h2>
+    <p style="color:var(--t2)">Seen a malicious IP, a scam/impostor account, or a fraudulent identity? Report it — anyone can. Tips go to an analyst for review; verified indicators may be added to the registry after corroboration.</p>
+    <form id="report-form" novalidate style="display:block">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <select id="r-kind" style="flex:1;min-width:160px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0a0f17;color:var(--steel);font:500 15px Inter">
+          <option value="ip">Malicious IP</option>
+          <option value="account">Fraud account / handle</option>
+          <option value="identity">Fraudulent identity / ID</option>
+          <option value="domain">Malicious domain / URL</option>
+          <option value="other">Other</option>
+        </select>
+        <input id="r-value" type="text" placeholder="IP, account, domain, or identifier" style="flex:2;min-width:220px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0a0f17;color:var(--steel);font:500 15px Inter">
+      </div>
+      <textarea id="r-desc" rows="3" placeholder="What did you observe? (optional context)" style="width:100%;margin-top:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0a0f17;color:var(--steel);font:500 15px Inter;resize:vertical"></textarea>
+      <input id="r-email" type="email" placeholder="Your email (optional, for follow-up)" style="width:100%;margin-top:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0a0f17;color:var(--steel);font:500 15px Inter">
+      <!-- At go-live add the Cloudflare Turnstile widget here + set TURNSTILE_SECRET on the worker:
+           <div class="cf-turnstile" data-sitekey="YOUR_SITEKEY"></div>
+           and include https://challenges.cloudflare.com/turnstile/v0/api.js -->
+      <button class="btn btn-primary" type="submit" style="margin-top:12px">Submit report</button>
+    </form>
+    <div id="r-msg" style="margin-top:14px;font-size:14px;min-height:20px"></div>
+    <p style="color:var(--slate);font-size:12px;margin-top:10px">Reports are confidential and are not published. Submit only lawfully obtained information. Tips are corroborating leads, not proof.</p>
   </div>
 </div></section>
 
@@ -166,6 +207,35 @@
         }
       })
       .catch(function () { msg.style.color = '#f2555a'; msg.textContent = 'Network error — please try again.'; });
+  });
+
+  // Point this at the deployed threat-id Worker at go-live.
+  var REPORT_ENDPOINT = ""; // e.g. "https://threat-id.<acct>.workers.dev/report"
+  var rf = document.getElementById('report-form'), rmsg = document.getElementById('r-msg');
+  rf.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var value = document.getElementById('r-value').value.trim();
+    if (!value) { rmsg.style.color = '#f2555a'; rmsg.textContent = 'Enter what you are reporting.'; return; }
+    var payload = {
+      kind: document.getElementById('r-kind').value,
+      value: value,
+      description: document.getElementById('r-desc').value.trim(),
+      reporter_email: document.getElementById('r-email').value.trim()
+      // turnstile: <token> — added when the Turnstile widget is enabled at go-live
+    };
+    if (!REPORT_ENDPOINT) {
+      rmsg.style.color = '#9fb0c3';
+      rmsg.textContent = 'The tip line opens at launch — thank you for helping. Check back shortly.';
+      return;
+    }
+    rmsg.style.color = '#9fb0c3'; rmsg.textContent = 'Submitting…';
+    fetch(REPORT_ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.received) { rmsg.style.color = '#37d39b'; rmsg.textContent = 'Report received (ref ' + d.ref + '). Thank you — an analyst will review it.'; rf.reset(); }
+        else { rmsg.style.color = '#f2555a'; rmsg.textContent = (d && d.detail) || 'Could not submit — please try again.'; }
+      })
+      .catch(function () { rmsg.style.color = '#f2555a'; rmsg.textContent = 'Network error — please try again.'; });
   });
 </script>
 </body>
