@@ -28,6 +28,7 @@
 <link rel="canonical" href="https://threat-id.omegapointsolutions.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <style>
   :root{ --bg:#070d15; --panel:#101218; --panel2:#0c1119; --line:rgba(255,255,255,.08);
     --red:#f2555a; --steel:#dfe4ea; --slate:#4f5d75; --t2:#9fb0c3; }
@@ -221,9 +222,9 @@
       </div>
       <textarea id="r-desc" rows="3" placeholder="What did you observe? (optional context)" style="width:100%;margin-top:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0a0f17;color:var(--steel);font:500 15px Inter;resize:vertical"></textarea>
       <input id="r-email" type="email" placeholder="Your email (optional, for follow-up)" style="width:100%;margin-top:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0a0f17;color:var(--steel);font:500 15px Inter">
-      <!-- At go-live add the Cloudflare Turnstile widget here + set TURNSTILE_SECRET on the worker:
-           <div class="cf-turnstile" data-sitekey="YOUR_SITEKEY"></div>
-           and include https://challenges.cloudflare.com/turnstile/v0/api.js -->
+      <!-- Cloudflare Turnstile — REPLACE data-sitekey with the real key at go-live, and set
+           TURNSTILE_SECRET on the worker. Test key 1x00000000000000000000AA always passes. -->
+      <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-theme="dark" style="margin-top:12px"></div>
       <button class="btn btn-primary" type="submit" style="margin-top:12px">Submit report</button>
     </form>
     <div id="r-msg" style="margin-top:14px;font-size:14px;min-height:20px"></div>
@@ -284,24 +285,33 @@
     e.preventDefault();
     var value = document.getElementById('r-value').value.trim();
     if (!value) { rmsg.style.color = '#f2555a'; rmsg.textContent = 'Enter what you are reporting.'; return; }
+    // Cloudflare Turnstile token (widget injects a hidden input; getResponse() also works)
+    var tsTok = (window.turnstile && typeof window.turnstile.getResponse === 'function')
+      ? window.turnstile.getResponse()
+      : (document.querySelector('[name="cf-turnstile-response"]') || {}).value;
     var payload = {
       kind: document.getElementById('r-kind').value,
       value: value,
       description: document.getElementById('r-desc').value.trim(),
-      reporter_email: document.getElementById('r-email').value.trim()
-      // turnstile: <token> — added when the Turnstile widget is enabled at go-live
+      reporter_email: document.getElementById('r-email').value.trim(),
+      turnstile: tsTok || ''
     };
     if (!REPORT_ENDPOINT) {
       rmsg.style.color = '#9fb0c3';
       rmsg.textContent = 'The tip line opens at launch — thank you for helping. Check back shortly.';
       return;
     }
+    if (!payload.turnstile) {
+      rmsg.style.color = '#f2555a';
+      rmsg.textContent = 'Please complete the verification check before submitting.';
+      return;
+    }
     rmsg.style.color = '#9fb0c3'; rmsg.textContent = 'Submitting…';
     fetch(REPORT_ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        if (d && d.received) { rmsg.style.color = '#37d39b'; rmsg.textContent = 'Report received (ref ' + d.ref + '). Thank you — an analyst will review it.'; rf.reset(); }
-        else { rmsg.style.color = '#f2555a'; rmsg.textContent = (d && d.detail) || 'Could not submit — please try again.'; }
+        if (d && d.received) { rmsg.style.color = '#37d39b'; rmsg.textContent = 'Report received (ref ' + d.ref + '). Thank you — an analyst will review it.'; rf.reset(); if (window.turnstile) window.turnstile.reset(); }
+        else { rmsg.style.color = '#f2555a'; rmsg.textContent = (d && d.detail) || 'Could not submit — please try again.'; if (window.turnstile) window.turnstile.reset(); }
       })
       .catch(function () { rmsg.style.color = '#f2555a'; rmsg.textContent = 'Network error — please try again.'; });
   });
