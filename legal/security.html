@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security &amp; Responsible Disclosure — Omega Point Threat ID</title>
+<meta name="description" content="How to report a security vulnerability in Omega Point Threat ID, and our security practices.">
+<meta name="theme-color" content="#070d15">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://threat-id.omegapointsolutions.com/legal/security.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/legal.css">
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <a class="home" href="/"><img src="/assets/img/logomark.png" alt="Omega Point Threat ID"> Omega Point Threat ID</a>
+  <nav class="tnav"><a href="/#how">How it works</a><a href="/#faq">FAQ</a><a href="/legal/terms.html">Terms</a></nav>
+</div></div>
+
+<main class="doc"><div class="wrap">
+  <h1>Security &amp; Responsible Disclosure</h1>
+  <div class="updated">Last updated: 7 July 2026</div>
+
+  <div class="callout">Found a vulnerability? Please tell us before disclosing it publicly. Email <a href="mailto:security@omegapointsolutions.com">security@omegapointsolutions.com</a>.</div>
+
+  <h2>1. Reporting a vulnerability</h2>
+  <p>Email <strong>security@omegapointsolutions.com</strong> with a clear description, steps to reproduce, and the impact. Please give us a reasonable time to investigate and fix before any public disclosure.</p>
+
+  <h2>2. Good-faith safe harbor</h2>
+  <p>We will not pursue action against researchers who, in good faith: test only against their own accounts/sensors; avoid privacy violations, data destruction, and service disruption; do not access or exfiltrate other users' data; and give us time to remediate. Do not run automated scans that degrade the Service.</p>
+
+  <h2>3. Out of scope</h2>
+  <ul>
+    <li>Denial-of-service or volumetric testing.</li>
+    <li>Social engineering of staff or users.</li>
+    <li>Reports from automated scanners without a demonstrated, reproducible impact.</li>
+    <li>Third-party services (Stripe, Cloudflare) — report those to the respective vendor.</li>
+  </ul>
+
+  <h2>4. Our practices</h2>
+  <ul>
+    <li>Sovereign, thin-sensor design: sensors hold only a revocable credential and can only submit observations; all scoring stays server-side.</li>
+    <li>Member and sensor tokens are stored hashed, never in plaintext; the public tip line is protected by a bot-check and rate limits.</li>
+    <li>Encryption in transit; least-privilege access; secrets kept out of source control.</li>
+  </ul>
+
+  <h2>Contact</h2>
+  <p>Security: <a href="mailto:security@omegapointsolutions.com">security@omegapointsolutions.com</a> · General: <a href="mailto:hello@omegapointsolutions.com">hello@omegapointsolutions.com</a></p>
+</div></main>
+
+<footer class="site-footer">
+  <div class="fwrap">
+    <div class="fbrand"><img src="/assets/img/logomark.png" alt="Omega Point Threat ID"><p>A community bad-actor registry and $1 sensor network by Omega Point Solutions LLC.</p><p class="fnote">Threat data is corroborating evidence, not proof.</p></div>
+    <div class="fcol"><h4>Product</h4><a href="/#how">How it works</a><a href="/#faq">FAQ</a><a href="/#report">Report a threat</a><a href="/#join">Join free</a></div>
+    <div class="fcol"><h4>Company</h4><a href="https://omegapointsolutions.com">Omega Point Solutions</a><a href="/support.html">Support &amp; help</a><a href="#" class="report-link">Report a problem</a><a href="mailto:hello@omegapointsolutions.com">Contact</a></div>
+    <div class="fcol"><h4>Legal</h4><a href="/legal/terms.html">Terms</a><a href="/legal/privacy.html">Privacy</a><a href="/legal/disclaimer.html">Disclaimer</a><a href="/legal/acceptable-use.html">Acceptable Use</a><a href="/legal/security.html">Security</a></div>
+  </div>
+  <div class="fbottom">© 2026 Omega Point Solutions LLC · Salem, Illinois · USA · <a href="mailto:hello@omegapointsolutions.com">hello@omegapointsolutions.com</a></div>
+</footer>
+<script src="/assets/report.js" defer></script>
+</body>
+</html>
