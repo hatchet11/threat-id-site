@@ -5,14 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Omega Point Threat ID — community bad-actor registry & sensor network</title>
 <meta name="description" content="A community bad-actor IP registry that grows itself. Join free for the feed, or run a $1 sensor that sharpens the list and every member's protection.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Omega Point Solutions LLC">
+<meta name="keywords" content="threat intelligence, bad-actor IP registry, IP reputation, threat feed, blocklist, cyber threat sharing, fraud reporting, honeypot sensor, OSINT, Omega Point Solutions">
 <meta name="theme-color" content="#070d15">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/img/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-180.png">
-<meta property="og:title" content="Omega Point Threat ID">
+<meta property="og:site_name" content="Omega Point Solutions">
+<meta property="og:title" content="Omega Point Threat ID — community bad-actor registry & sensor network">
 <meta property="og:description" content="A community bad-actor registry that grows itself. Free feed; $1 sensors feed the flywheel and sharpen every member's protection.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/img/og.jpg">
+<meta property="og:url" content="https://threat-id.omegapointsolutions.com/">
+<meta property="og:image" content="https://threat-id.omegapointsolutions.com/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Omega Point Threat ID — community bad-actor registry and sensor network">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Omega Point Threat ID">
+<meta name="twitter:description" content="A community bad-actor registry that grows itself. Free feed; $1 sensors sharpen every member's protection.">
+<meta name="twitter:image" content="https://threat-id.omegapointsolutions.com/assets/img/og.jpg">
 <link rel="canonical" href="https://threat-id.omegapointsolutions.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -74,6 +86,52 @@
   footer{border-top:1px solid var(--line); padding:34px 0; color:var(--slate); font-size:13px; text-align:center}
   footer .mono{color:var(--slate)}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://omegapointsolutions.com/#org",
+      "name": "Omega Point Solutions LLC",
+      "url": "https://omegapointsolutions.com/",
+      "description": "Sovereign, U.S.-built security and intelligence technology across fraud, auto-theft, investigations, and threat intelligence.",
+      "address": { "@type": "PostalAddress", "addressLocality": "Salem", "addressRegion": "IL", "addressCountry": "US" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://threat-id.omegapointsolutions.com/#website",
+      "url": "https://threat-id.omegapointsolutions.com/",
+      "name": "Omega Point Threat ID",
+      "publisher": { "@id": "https://omegapointsolutions.com/#org" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://threat-id.omegapointsolutions.com/#app",
+      "name": "Omega Point Threat ID",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Web, Cloud",
+      "url": "https://threat-id.omegapointsolutions.com/",
+      "description": "A community bad-actor IP registry with cross-source corroboration. Members get a free threat feed; $1 sensors report telemetry that sharpens the shared list and every member's protection. Includes a public tip line to report malicious IPs, fraud accounts, and fraudulent identities.",
+      "publisher": { "@id": "https://omegapointsolutions.com/#org" },
+      "offers": [
+        { "@type": "Offer", "name": "Community membership", "price": "0", "priceCurrency": "USD", "description": "Free membership with access to the community threat feed." },
+        { "@type": "Offer", "name": "Sensor", "price": "1", "priceCurrency": "USD", "description": "One-time $1 provision fee per sensor." }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://threat-id.omegapointsolutions.com/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is Omega Point Threat ID?", "acceptedAnswer": { "@type": "Answer", "text": "A community bad-actor IP registry that grows itself. It fuses observations from member sensors, OSINT, dark-web collection, and public tips with cross-source corroboration, then feeds that reputation into products that check IPs — Omega Guard, FraudTrax, Hatchet Trace, and SVT." } },
+        { "@type": "Question", "name": "How much does it cost?", "acceptedAnswer": { "@type": "Answer", "text": "Community membership and the threat feed are free. Sensors are a one-time $1 provision fee each; running a sensor sharpens both the shared registry and your own protection." } },
+        { "@type": "Question", "name": "How do sensors stay secure?", "acceptedAnswer": { "@type": "Answer", "text": "Thin sensor, fat server: a sensor holds only a unique, revocable credential and can do exactly one thing — submit observations to a hardened, rate-limited endpoint. All scoring and list logic stays server-side, so a cracked-open sensor reveals nothing and can breach nothing." } },
+        { "@type": "Question", "name": "Can anyone report a threat or fraud?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Anyone can report a malicious IP, scam or impostor account, or fraudulent identity through the public tip line. Tips go to an analyst for review; verified indicators may be added to the registry after corroboration. IP reputation is corroborating evidence, not proof." } }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -132,6 +190,16 @@
     <div class="tag">Built safe by design</div>
     <h2 style="margin-top:8px">Thin sensor, fat server</h2>
     <p style="color:var(--t2)">A sensor runs on your machine, so we assume it can be opened up and inspected — and we designed it to hold nothing worth stealing. All correlation, scoring, and list logic stays server-side on sovereign infrastructure. Each sensor carries only a unique, rotating, revocable credential and can do exactly one thing: submit observations to a hardened, rate-limited, anomaly-checked endpoint. It cannot read the feed, reach other sensors, or breach anything — even fully cracked open.</p>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="sec-head"><h2>Frequently asked</h2></div>
+  <div class="grid g-2">
+    <div class="card"><h3>What is Omega Point Threat ID?</h3><p style="color:var(--t2);font-size:15px">A community bad-actor IP registry that grows itself. It fuses observations from member sensors, OSINT, dark-web collection, and public tips with cross-source corroboration, then feeds that reputation into the products that check IPs — Omega Guard, FraudTrax, Hatchet Trace, and SVT.</p></div>
+    <div class="card"><h3>How much does it cost?</h3><p style="color:var(--t2);font-size:15px">Community membership and the threat feed are free. Sensors are a one-time $1 provision fee each; running a sensor sharpens both the shared registry and your own protection.</p></div>
+    <div class="card"><h3>How do sensors stay secure?</h3><p style="color:var(--t2);font-size:15px">Thin sensor, fat server: a sensor holds only a unique, revocable credential and can do exactly one thing — submit observations to a hardened, rate-limited endpoint. All scoring stays server-side, so a cracked-open sensor reveals nothing and can breach nothing.</p></div>
+    <div class="card"><h3>Can anyone report a threat or fraud?</h3><p style="color:var(--t2);font-size:15px">Yes — anyone can report a malicious IP, scam or impostor account, or fraudulent identity through the public tip line. Tips go to an analyst for review; verified indicators may be added after corroboration. IP reputation is corroborating evidence, not proof.</p></div>
   </div>
 </div></section>
 
