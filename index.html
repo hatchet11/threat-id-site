@@ -302,6 +302,54 @@
 </div></section>
 <!-- ══ /THE SENSOR LINE ══ -->
 
+<section id="threats"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow"><span class="dot"></span> Live threat intelligence</span>
+    <h2>Threats we've <span class="grad">identified</span></h2>
+    <p>Confirmed-malicious IPs caught by the Omega Point sensor network and corroborated by multiple independent sources. High-confidence only — accuracy over volume.</p>
+  </div>
+  <div class="stat" style="justify-content:center;gap:48px;margin-bottom:28px">
+    <div style="text-align:center"><b id="ti-count" class="mono" style="font-size:30px;color:var(--red)">—</b><span>malicious IPs listed</span></div>
+    <div style="text-align:center"><b id="ti-updated" class="mono" style="font-size:30px">—</b><span>last updated</span></div>
+  </div>
+  <div id="ti-table" class="card" style="overflow:auto">
+    <div id="ti-loading" class="mono" style="color:var(--slate);font-size:13px">Loading live registry…</div>
+  </div>
+  <p style="text-align:center;margin-top:18px;font-size:13px;color:var(--slate)">
+    Machine-readable feeds:
+    <a href="https://omega-intel-enricher.hatchet412-4f5.workers.dev/public/feed.txt">blocklist&nbsp;.txt</a> ·
+    <a href="https://omega-intel-enricher.hatchet412-4f5.workers.dev/public/feed.csv">.csv</a> ·
+    <a href="https://omega-intel-enricher.hatchet412-4f5.workers.dev/public/stix">STIX&nbsp;2.1</a> ·
+    <a href="https://omega-intel-enricher.hatchet412-4f5.workers.dev/public/showcase">JSON</a>
+    &nbsp;&middot;&nbsp; <a href="registry-trust.html">Methodology &amp; appeals</a>
+  </p>
+</div>
+<script>
+(function(){
+  var BASE = "https://omega-intel-enricher.hatchet412-4f5.workers.dev";
+  var box = document.getElementById('ti-table'), cnt = document.getElementById('ti-count'), upd = document.getElementById('ti-updated');
+  fetch(BASE + "/public/showcase").then(function(r){return r.json();}).then(function(d){
+    var a = (d && d.actors) || [];
+    cnt.textContent = (d && d.count!=null) ? d.count : a.length;
+    upd.textContent = d && d.generated ? new Date(d.generated*1000).toLocaleDateString() : '—';
+    if(!a.length){ box.innerHTML = '<div class="mono" style="color:var(--slate);font-size:13px">Registry warming up — check back shortly.</div>'; return; }
+    var rows = a.slice(0,25).map(function(x){
+      var types = (x.threat_types||[]).slice(0,4).map(function(t){return '<span class="tag" style="margin-right:6px">'+t+'</span>';}).join('') || '<span class="tag">malicious</span>';
+      var last = x.last_seen ? new Date(x.last_seen*1000).toLocaleDateString() : '';
+      return '<tr><td class="mono" style="color:var(--steel);padding:8px 14px 8px 0;white-space:nowrap">'+x.ip+'</td>'+
+             '<td style="padding:8px 14px">'+types+'</td>'+
+             '<td class="mono" style="padding:8px 14px;color:var(--red)">'+Math.round((x.confidence||0)*100)+'%</td>'+
+             '<td class="mono" style="padding:8px 0;color:var(--slate);font-size:12px;white-space:nowrap">'+last+'</td></tr>';
+    }).join('');
+    box.innerHTML = '<table style="width:100%;border-collapse:collapse;font-size:14px">'+
+      '<thead><tr style="text-align:left;color:var(--slate);font:600 10px \'JetBrains Mono\',monospace;letter-spacing:1px;text-transform:uppercase">'+
+      '<th style="padding:0 14px 10px 0">IP</th><th style="padding:0 14px 10px">What it is</th><th style="padding:0 14px 10px">Confidence</th><th style="padding:0 0 10px">Last seen</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+      (a.length>25 ? '<div class="mono" style="color:var(--slate);font-size:12px;margin-top:12px">Showing 25 of '+a.length+' — full list via the feeds above.</div>' : '');
+  }).catch(function(){ box.innerHTML = '<div class="mono" style="color:var(--slate);font-size:13px">Live registry temporarily unavailable.</div>'; });
+})();
+</script>
+</section>
+
 <section id="faq"><div class="wrap">
   <div class="sec-head"><h2>Frequently asked</h2></div>
   <div class="grid g-2">

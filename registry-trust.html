@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registry Methodology &amp; Appeals — Omega Point Threat ID</title>
+<meta name="description" content="How the Omega Point Threat ID registry classifies malicious IPs, our confidence and aging policy, and how to request removal (de-listing).">
+<link rel="icon" href="assets/img/favicon.ico">
+<style>
+  :root{ --bg:#070d15; --panel:#101218; --panel2:#0c1119; --line:rgba(255,255,255,.08);
+    --red:#f2555a; --steel:#dfe4ea; --slate:#7a8aa3; --t2:#9fb0c3; }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--steel); font:400 16px/1.7 Inter,system-ui,sans-serif; -webkit-font-smoothing:antialiased}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .wrap{max-width:800px; margin:0 auto; padding:0 24px}
+  a{color:var(--red); text-decoration:none} a:hover{text-decoration:underline}
+  header{border-bottom:1px solid var(--line); padding:22px 0}
+  header .wrap{display:flex; align-items:center; gap:12px}
+  header img{height:34px}
+  h1{font:800 clamp(28px,5vw,42px)/1.1 Inter; letter-spacing:-1px; margin:40px 0 8px}
+  h2{font:800 22px Inter; letter-spacing:-.4px; margin:38px 0 10px; color:var(--steel)}
+  .eyebrow{font:700 11px/1 'JetBrains Mono',monospace; letter-spacing:2px; text-transform:uppercase; color:var(--red)}
+  p,li{color:var(--t2)} strong{color:var(--steel)}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2)); border:1px solid var(--line); border-radius:16px; padding:22px 24px; margin:18px 0}
+  .card.accent{border-top:2px solid var(--red)}
+  code{background:#0a0f17; border:1px solid var(--line); border-radius:6px; padding:2px 7px; font-family:'JetBrains Mono',monospace; font-size:13px; color:#ffd7d9}
+  .btn{display:inline-block; font:600 15px Inter; padding:12px 24px; border-radius:12px; background:linear-gradient(100deg,var(--red),#c8383d); color:#fff; margin-top:8px}
+  footer{border-top:1px solid var(--line); margin-top:56px; padding:26px 0; color:var(--slate); font-size:13px}
+  .lead{font-size:18px; color:var(--t2)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html"><img src="assets/img/logomark.png" alt="Omega Point Threat ID"></a></div></header>
+
+<main class="wrap">
+  <span class="eyebrow">Trust &amp; transparency</span>
+  <h1>Registry methodology &amp; appeals</h1>
+  <p class="lead">A threat registry is only as good as its false-positive rate. This page documents exactly how the Omega Point Threat ID registry decides what is listed, how listings expire, and how anyone can request removal.</p>
+
+  <h2>What we list — and what we never list</h2>
+  <p>The public feed contains <strong>IP addresses only</strong>, and only those meeting a strict, corroborated bar (see below). We <strong>never</strong> publish personal identities, account handles, case data, or any investigative information — that data is internal-only by policy and is technically walled off from the public feed.</p>
+
+  <h2>How an IP gets listed</h2>
+  <p>Every listing is an <strong>observation</strong>, not an accusation. An IP is published only when <em>all</em> of the following hold:</p>
+  <div class="card accent">
+    <ul>
+      <li><strong>Classification = malicious</strong> — from a fused verdict, not a single signal.</li>
+      <li><strong>Confidence ≥ 0.85</strong> on a 0–1 scale.</li>
+      <li><strong>≥ 2 independent corroborating sources</strong> — e.g. a honeypot sensor observation plus an external reputation source (GreyNoise), not one source echoing itself.</li>
+    </ul>
+  </div>
+  <p>Sources include our own $1 honeypot <a href="index.html#sensor-line">sensor network</a>, GreyNoise scanner intelligence, Shodan infrastructure data, and community reporting. Verdicts are computed deterministically and each listing records its sources, threat types, first-seen, last-seen, and sighting count.</p>
+
+  <h2>Aging &amp; expiry</h2>
+  <p>IP reputation is perishable — addresses on cloud and shared hosting get reassigned to innocent parties. Listings therefore <strong>age out</strong>: entries that stop being observed decay in confidence and drop below the publication bar, removing them from the public feed automatically. A listing reflects recent, repeated malicious behavior — not a permanent brand.</p>
+
+  <h2>Appeals &amp; de-listing</h2>
+  <p>If your IP is listed and you believe it is a false positive — or you have remediated the issue (e.g. patched a compromised host) — request removal. We review de-listing requests promptly and remove any listing we cannot re-corroborate.</p>
+  <div class="card">
+    <p style="margin:0 0 10px"><strong>Request removal two ways:</strong></p>
+    <ul style="margin:0">
+      <li>Email <a href="mailto:abuse@omegapointsolutions.com?subject=Threat%20ID%20de-listing%20request">abuse@omegapointsolutions.com</a> with the IP and any context.</li>
+      <li>Or use the <a href="index.html#report">report form</a> on our homepage (select "false positive / de-listing").</li>
+    </ul>
+    <a class="btn" href="mailto:abuse@omegapointsolutions.com?subject=Threat%20ID%20de-listing%20request">Request de-listing</a>
+  </div>
+
+  <h2>Using the data responsibly</h2>
+  <p>Threat data is <strong>corroborating evidence, not proof</strong>. Use the feed to inform defensive controls (firewall/WAF blocklists, alerting, triage) — not as the sole basis for an accusation or an adverse action against a person. Consumable formats: <a href="https://omega-intel-enricher.hatchet412-4f5.workers.dev/public/feed.txt">.txt</a>, <a href="https://omega-intel-enricher.hatchet412-4f5.workers.dev/public/feed.csv">.csv</a>, <a href="https://omega-intel-enricher.hatchet412-4f5.workers.dev/public/stix">STIX&nbsp;2.1</a>, <a href="https://omega-intel-enricher.hatchet412-4f5.workers.dev/public/showcase">JSON</a>.</p>
+</main>
+
+<footer><div class="wrap">© 2026 Omega Point Solutions LLC · Salem, Illinois · Omega Point Threat ID — community bad-actor registry &amp; sensor network · <a href="index.html">Home</a></div></footer>
+</body>
+</html>
