@@ -2,7 +2,7 @@
    application, page, time, browser, and a prompt for the error code. Attaches to any
    <a class="report-link">. Sends to a DNS-configured (Google Workspace) address. */
 (function () {
-  var TO = "hello@omegapointsolutions.com";
+  var TO = "crose@omegapointsolutions.com";
   function buildHref() {
     var lines = [
       "Application: Omega Point Threat ID",
