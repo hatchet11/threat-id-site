@@ -3,4 +3,8 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=()
+  # 1 year + subdomains. Deliberately NO `preload`: preload submits the domain to a browser-baked
+  # list that is slow and painful to reverse, and it would bind the parent domain — that is a
+  # separate decision, not a side effect of adding HSTS to one Pages site.
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
   Content-Security-Policy: default-src 'self'; img-src 'self' data: https://www.abuseipdb.com; media-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://*.workers.dev https://threat-id.omegapointsolutions.com https://challenges.cloudflare.com; frame-ancestors 'none'
