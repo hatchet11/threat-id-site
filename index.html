@@ -335,7 +335,10 @@
   var box = document.getElementById('ti-table'), cnt = document.getElementById('ti-count'), upd = document.getElementById('ti-updated');
   fetch(BASE + "/public/showcase").then(function(r){return r.json();}).then(function(d){
     var a = (d && d.actors) || [];
-    cnt.textContent = (d && d.count!=null) ? d.count : a.length;
+    // count = TRUE registry total meeting the publish gate (NOT the length of this page's
+    // sample — the API caps `actors` at d.limit and reports the real total separately).
+    var total = (d && d.count!=null) ? d.count : a.length;
+    cnt.textContent = Number(total).toLocaleString();
     upd.textContent = d && d.generated ? new Date(d.generated*1000).toLocaleDateString() : '—';
     if(!a.length){ box.innerHTML = '<div class="mono" style="color:var(--slate);font-size:13px">Registry warming up — check back shortly.</div>'; return; }
     var rows = a.slice(0,25).map(function(x){
@@ -349,7 +352,7 @@
     box.innerHTML = '<table style="width:100%;border-collapse:collapse;font-size:14px">'+
       '<thead><tr style="text-align:left;color:var(--slate);font:600 10px \'JetBrains Mono\',monospace;letter-spacing:1px;text-transform:uppercase">'+
       '<th style="padding:0 14px 10px 0">IP</th><th style="padding:0 14px 10px">What it is</th><th style="padding:0 14px 10px">Confidence</th><th style="padding:0 0 10px">Last seen</th></tr></thead><tbody>'+rows+'</tbody></table>'+
-      (a.length>25 ? '<div class="mono" style="color:var(--slate);font-size:12px;margin-top:12px">Showing 25 of '+a.length+' — full list via the feeds above.</div>' : '');
+      (total>25 ? '<div class="mono" style="color:var(--slate);font-size:12px;margin-top:12px">Showing 25 of '+Number(total).toLocaleString()+' — full list via the feeds above.</div>' : '');
   }).catch(function(){ box.innerHTML = '<div class="mono" style="color:var(--slate);font-size:13px">Live registry temporarily unavailable.</div>'; });
 })();
 </script>
